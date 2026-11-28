@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reidenbridge — Photos de fabrication</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .container { width: 100%; max-width: 640px; text-align: center; }
+    .carousel {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f3f4f6;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .carousel img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.88);
+      color: #18191b;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 14px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d1d5db;
+      cursor: pointer;
+    }
+    .dot.active { background: #347957; transform: scale(1.2); }
+    .btn-retour {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 420px;
+      margin-top: 26px;
+      padding: 15px 28px;
+      background-color: transparent;
+      color: #18191b;
+      border: 1px solid #18191b;
+      border-radius: 999px;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="carousel" id="zoneTactile">
+      <img id="photo" src="1.jpg" alt="Photo de fabrication">
+      <button class="nav-btn prev" onclick="changer(-1)">&#10094;</button>
+      <button class="nav-btn next" onclick="changer(1)">&#10095;</button>
+    </div>
+    <div class="dots" id="points"></div>
+
+    <a href="https://antelope-vyb4zj.my.canva.site/" class="btn-retour">Retour au site</a>
+  </div>
+
+  <script>
+    const totalPhotos = 8; // Remplacez par votre nombre exact de photos
+    let actuelle = 1;
+    const img = document.getElementById('photo');
+    const pointsBox = document.getElementById('points');
+
+    for (let i = 1; i <= totalPhotos; i++) {
+      const d = document.createElement('span');
+      d.className = 'dot' + (i === 1 ? ' active' : '');
+      d.onclick = () => allerA(i);
+      pointsBox.appendChild(d);
+    }
+
+    function allerA(n) {
+      actuelle = n;
+      if (actuelle > totalPhotos) actuelle = 1;
+      if (actuelle < 1) actuelle = totalPhotos;
+      img.src = `${actuelle}.jpg`;
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx + 1 === actuelle);
+      });
+    }
+
+    function changer(delta) { allerA(actuelle + delta); }
+
+    // Glissement tactile au doigt sur mobile
+    let debutX = 0;
+    const zone = document.getElementById('zoneTactile');
+    zone.addEventListener('touchstart', e => debutX = e.touches[0].clientX);
+    zone.addEventListener('touchend', e => {
+      const diff = debutX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) changer(diff > 0 ? 1 : -1);
+    });
+  </script>
+</body>
+</html>
